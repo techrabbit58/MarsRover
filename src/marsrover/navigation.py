@@ -25,7 +25,7 @@ _moves = dict(zip(COMPASS_POINTS, (
 
 """
 Rovers shall not be allowed to move to another position if they do not know the
-eastern and northern bboundaries of the plateau they are traveling across.
+eastern and northern boundaries of the plateau they are traveling across.
 With the current default, rovers may crash when accidentally going over board.
 """
 _plateau_max: tuple[int, int] = sys.maxsize, sys.maxsize  # TODO: This is dangerous! Fix it.

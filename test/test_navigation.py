@@ -32,7 +32,7 @@ def test_rover_turns_left_or_right_but_stays_in_place(actual_position, instructi
     ("3 3 S", "MMM", "3 0 S"),
     ("3 3 W", "MMM", "0 3 W"),
 ])
-def test_rover_moves_forward__but_keeps_heading(actual_position, instructions, expected_position):
+def test_rover_moves_forward_but_keeps_heading(actual_position, instructions, expected_position):
     new_position = rover_execute(actual_position, instructions)
     assert new_position == expected_position
 

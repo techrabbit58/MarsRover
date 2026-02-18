@@ -20,7 +20,7 @@ LMLMLMLMM
 MMRMMRMRRM
 ```
 - The first line tells the width and height of the grid of squares
-all rovers shall move on. This is called the "plateu".
+all rovers shall move on. This is called the "plateau".
 - The second line tells the starting location and initial heading for
 the first rover.
 - The third line is the sequence of commands that the first rover
@@ -47,7 +47,7 @@ move only if the target position is part of the plateau.
 - Rovers moved earlier remain on the plateau. Assumed, that there
 cannot be two rovers at the same position, the implementation lets
 a rover move only if the target position is not currently occupied.
-- From this point of view, the plateu's edges and other rovers
+- From this point of view, the plateau's edges and other rovers
 can be seen as obstacles, and a rover must detect and avoid crashes
 and collisions.
 
