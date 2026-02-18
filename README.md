@@ -41,6 +41,16 @@ rover. This is what the API returned for the first rover.
 - Since only two rovers were controlled by the input, only two
 rovers returned final positions.
 
+## Observations
+- Rovers may not leave the plateu. The implementation lets a rover
+move only if the target position is part of the plateau.
+- Rovers moved earlier remain on the plateau. Assumed, that there
+cannot be two rovers at the same position, the implementation lets
+a rover move only if the target position is not currently occupied.
+- From this point of view, the plateu's edges and other rovers
+can be seen as obstacles, and a rover must detect and avoid crashes
+and collisions.
+
 ## Acceptance Test
 The example input and output is meant to be used as the acceptance
 test for the kata finished.
