@@ -1,5 +1,6 @@
 _turns = {
     "L": "WSEN",
+    "R": "ENWS",
 }
 
 
