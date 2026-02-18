@@ -1,0 +1,17 @@
+[project]
+name = "marsrover"
+version = "0.1.0"
+description = "Mars Rover Kata, but with python."
+requires-python = ">=3.14"
+dependencies = [
+    "pytest-cov>=7.0.0",
+]
+
+[tool.pytest]
+pythonpath = ["src"]
+addopts = [
+    "--import-mode=importlib",
+    "--cov",
+    "--cov-report=term-missing",
+    "-v",
+]
