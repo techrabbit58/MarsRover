@@ -1,19 +1,17 @@
-import sys
-
 COMPASS_POINTS = "NWSE"
 
 
-def _rol(compass_points: str) -> str:
+def _rotate_left(compass_points: str) -> str:
     return compass_points[1:] + compass_points[0]
 
 
-def _ror(compass_points: str) -> str:
+def _rotate_right(compass_points: str) -> str:
     return compass_points[-1] + compass_points[:-1]
 
 
 _turns = {
-    "L": lambda heading: _rol(COMPASS_POINTS)[COMPASS_POINTS.index(heading)],
-    "R": lambda heading: _ror(COMPASS_POINTS)[COMPASS_POINTS.index(heading)],
+    "L": lambda heading: _rotate_left(COMPASS_POINTS)[COMPASS_POINTS.index(heading)],
+    "R": lambda heading: _rotate_right(COMPASS_POINTS)[COMPASS_POINTS.index(heading)],
 }
 
 _moves = dict(zip(COMPASS_POINTS, (
