@@ -1,10 +1,8 @@
 import pytest
 
-from marsrover.navigation import rover_execute, set_plateau
-
 
 @pytest.mark.parametrize("actual_position", ["0 0 N", "0 0 E", "0 0 S", "0 0 W"])
-def test_rover_stays_unchanged_if_no_instructions(actual_position):
+def test_rover_stays_unchanged_if_no_instructions(actual_position, rover_execute):
     new_position = rover_execute(actual_position, "")
     assert new_position == actual_position
 
@@ -20,7 +18,7 @@ def test_rover_stays_unchanged_if_no_instructions(actual_position):
     ("0 0 N", "RRRR", "0 0 N"),
     ("0 0 S", "RLR", "0 0 W"),
 ])
-def test_rover_turns_left_or_right_but_stays_in_place(actual_position, instructions, expected_position):
+def test_rover_turns_left_or_right_but_stays_in_place(actual_position, instructions, expected_position, rover_execute):
     new_position = rover_execute(actual_position, instructions)
     assert new_position == expected_position
 
@@ -32,18 +30,17 @@ def test_rover_turns_left_or_right_but_stays_in_place(actual_position, instructi
     ("3 3 S", "MMM", "3 0 S"),
     ("3 3 W", "MMM", "0 3 W"),
 ])
-def test_rover_moves_forward_but_keeps_heading(actual_position, instructions, expected_position):
+def test_rover_moves_forward__but_keeps_heading(actual_position, instructions, expected_position, rover_execute):
     new_position = rover_execute(actual_position, instructions)
     assert new_position == expected_position
 
 
-@pytest.mark.parametrize("actual_position, instructions, expected_position, plateau_max", [
-    ("0 0 S", "M", "0 0 S", "5 5"),
-    ("0 0 W", "M", "0 0 W", "5 5"),
-    ("5 5 N", "M", "5 5 N", "5 5"),
-    ("5 5 E", "M", "5 5 N", "5 5"),
+@pytest.mark.parametrize("actual_position, instructions, expected_position", [
+    ("0 0 S", "M", "0 0 S"),
+    ("0 0 W", "M", "0 0 W"),
+    ("5 5 N", "M", "5 5 N"),
+    ("5 5 E", "M", "5 5 N"),
 ])
-def test_rover_stops_at_plateu_edges(actual_position, instructions, expected_position, plateau_max):
-    set_plateau(plateau_max)
+def test_rover_stops_at_plateu_edges(actual_position, instructions, expected_position, rover_execute):
     new_position = rover_execute(actual_position, instructions)
     assert new_position == actual_position
