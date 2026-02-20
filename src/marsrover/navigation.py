@@ -30,6 +30,8 @@ def execute_rover(position: str, instructions: str, *, plateau_max: str) -> str:
             nx, ny = _moves[heading](x, y)
             if 0 <= nx <= max_x and 0 <= ny <= max_y:
                 x, y = nx, ny
+            else:
+                return f"W {x} {y} {heading} EDGE"
         else:
             heading = _turns[instruction](heading)
     return f"{x} {y} {heading}"

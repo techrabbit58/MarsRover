@@ -36,11 +36,11 @@ def test_rover_moves_forward_but_keeps_heading(actual_position, instructions, ex
 
 
 @pytest.mark.parametrize("actual_position, instructions, expected_position", [
-    ("0 0 S", "M", "0 0 S"),
-    ("0 0 W", "M", "0 0 W"),
-    ("5 5 N", "M", "5 5 N"),
-    ("5 5 E", "M", "5 5 N"),
+    ("0 0 S", "M", "W 0 0 S EDGE"),
+    ("0 0 W", "M", "W 0 0 W EDGE"),
+    ("5 4 N", "MM", "W 5 5 N EDGE"),
+    ("4 5 E", "MM", "W 5 5 E EDGE"),
 ])
 def test_rover_stops_at_plateu_edges(actual_position, instructions, expected_position, rover_execute):
     new_position = rover_execute(actual_position, instructions)
-    assert new_position == actual_position
+    assert new_position == expected_position
