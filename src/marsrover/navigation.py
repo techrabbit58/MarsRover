@@ -22,7 +22,7 @@ _moves = dict(zip(COMPASS_POINTS, (
 )))
 
 
-def rover_execute(position: str, instructions: str, *, plateau_max: str) -> str:
+def execute_rover(position: str, instructions: str, *, plateau_max: str) -> str:
     x, y, heading = position.split(" ")
     max_x, max_y = map(int, plateau_max.split())
     for instruction in instructions:
