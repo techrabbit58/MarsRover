@@ -11,7 +11,7 @@ dependencies = [
 pythonpath = ["src"]
 addopts = [
     "--import-mode=importlib",
-    "--cov=marsrover",
+    "--cov=marsexploration",
     "--cov-report=term-missing",
     "-q",
 ]
