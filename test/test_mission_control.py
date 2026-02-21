@@ -1,35 +1,28 @@
-import pytest
-
 from marsrover import mission
 
 """
     H A P P Y   P A T H
 """
 
-@pytest.fixture(scope="module")
-def agenda() -> str:
-    return """
-    5 5
-    1 2 N
-    LMLMLMLMM
-    3 3 E
-    MMRMMRMRRM
-    """
 
-
-@pytest.fixture(scope="module")
-def expected_feedback() -> str:
-    return "\n".join(("1 3 N", "5 1 E"))
-
-
-def test_mission_can_be_controlled_by_an_agenda(agenda, expected_feedback):
+def test_mission_can_be_controlled_by_an_agenda():
+    agenda = """
+        5 5
+        1 2 N
+        LMLMLMLMM
+        3 3 E
+        MMRMMRMRRM
+        """
     feedback = mission.execute_squad(agenda=agenda)
-    assert feedback == expected_feedback
+    assert feedback == "\n".join(("1 3 N", "5 1 E"))
 
 
 """
     H A N D L E   E R R O R S
+    
+    Rovers cannot throw exceptions and may not change to undefined behaviour in case of an error.
 """
+
 
 def test_mission_rejected_due_to_incomplete_agenda():
     agenda = """
@@ -57,17 +50,29 @@ def test_mission_rejected_due_to_bad_rover_start_location_1():
     LRLRLR
     """  # agenda rejected because of a bad rover specification
     feedback = mission.execute_squad(agenda=agenda)
-    assert feedback == "F 1 1 BAD ROVER START"
+    assert feedback == "W 1 1 SKIP BAD ROVER"
 
 
-def test_mission_rejected_due_to_bad_rover_start_location_2():
+def test_single_rover_rejected_due_to_bad_rover_start_location_2():
     agenda = """
     5 5
     1 1 X
     LRLRLR
     """  # agenda rejected because of a bad rover specification
     feedback = mission.execute_squad(agenda=agenda)
-    assert feedback == "F 1 1 X BAD ROVER START"
+    assert feedback == "W 1 1 X SKIP BAD ROVER"
+
+
+def test_skipped_rovers_do_not_break_the_whole_mission():
+    agenda = """
+    5 5
+    1 1 X
+    LRLRLR
+    3 3 E
+    MMRMMRMRRM
+    """
+    feedback = mission.execute_squad(agenda=agenda)
+    assert feedback == "\n".join(("W 1 1 X SKIP BAD ROVER", "5 1 E"))
 
 
 def test_mission_accomplished_with_warnings():
@@ -78,8 +83,3 @@ def test_mission_accomplished_with_warnings():
     """  # rover stops at plateau's edge
     feedback = mission.execute_squad(agenda=agenda)
     assert feedback == "W 0 1 N EDGE"
-
-
-# TODO: Let the mission control know about errors during the execution.
-# Rovers cannot throw exceptions and may not change to undefined behaviour in case of an error.
-# TODO: Ensure that rovers show predictable behaviour.
